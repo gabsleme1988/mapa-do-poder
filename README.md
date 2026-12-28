@@ -6,13 +6,13 @@ Versão atual: v0.30, de 28/12/2026.
 
 ## O que há aqui
 
-- `site/index.html`: o painel inteiro em um arquivo só, com estilos, fontes e dados embutidos (cerca de 11 MB). É a pasta a publicar.
+- `docs/index.html`: o painel inteiro em um arquivo só, com estilos, fontes e dados embutidos (cerca de 11 MB). É a pasta a publicar.
 - `testes/painel.test.js`: abre o site em celular e computador, nos temas claro e escuro, clica nas telas e procura erros.
 
 ## Ver no computador
 
 ```
-python3 -m http.server 8000 --directory site
+python3 -m http.server 8000 --directory docs
 ```
 
 Depois, abra http://localhost:8000.
@@ -29,7 +29,7 @@ O teste confere números do retrato de 28/12/2026 (pastas e ministros). Atualize
 
 ## Publicar
 
-O site é estático: não tem etapa de build nem servidor. Em qualquer hospedagem, deixe o comando de build vazio e use `site` como pasta de saída.
+O GitHub Pages publica a pasta `docs` da branch `main`. Cada envio para `main` atualiza o site em alguns minutos: https://gabsleme1988.github.io/mapa-do-poder/
 
 ## Dados
 

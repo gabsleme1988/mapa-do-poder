@@ -1,7 +1,7 @@
 // Abre o painel em celular e computador, nos temas claro e escuro, e confere telas, cliques e erros.
 const {chromium}=require('playwright');
 const http=require('http'),fs=require('fs'),path=require('path');
-const html=fs.readFileSync(path.join(__dirname,'..','site','index.html'));
+const html=fs.readFileSync(path.join(__dirname,'..','docs','index.html'));
 const srv=http.createServer((q,r)=>{r.writeHead(q.url==='/'?200:404,{'content-type':'text/html; charset=utf-8'});r.end(q.url==='/'?html:'')});
 
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const F=`http://127.0.0.1:${srv.address().port}/`;
