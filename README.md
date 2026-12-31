@@ -2,7 +2,7 @@
 
 Painel apartidário que ajuda qualquer cidadão a entender e acompanhar a política brasileira, do panorama geral à ficha 360 de cada político e partido.
 
-Versão atual: v0.30, de 28/12/2026.
+Versão atual: v0.31, de 31/12/2026.
 
 ## O que há aqui
 
@@ -25,7 +25,7 @@ npx playwright install chromium
 npm test
 ```
 
-O teste confere números do retrato de 28/12/2026 (pastas e ministros). Atualize-os quando os dados mudarem.
+O teste confere números do retrato de 31/12/2026 (pastas e ministros). Atualize-os quando os dados mudarem.
 
 ## Publicar
 

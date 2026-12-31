@@ -1,6 +1,6 @@
 {
   "name": "mapa-do-poder",
-  "version": "0.30.0",
+  "version": "0.31.0",
   "private": true,
   "scripts": { "test": "node testes/painel.test.js" },
   "devDependencies": { "playwright": "^1.50.0" }

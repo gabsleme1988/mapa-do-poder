@@ -373,7 +373,7 @@ h4.intb{margin:16px 0 4px;font:700 14px/20px var(--font-display,var(--font-sans)
   <section class="view" id="v-entenda"></section>
   <section class="view" id="v-fontes"></section>
 </main>
-<div class="wrap"><footer>O Mapa do Poder é um protótipo de consulta pública (versão do protótipo v0.30). Os dados vêm de fontes oficiais e da imprensa, listadas em Fontes e limites, e serão conferidos antes da versão pública. Nada aqui expressa opinião sobre partidos ou políticos.</footer></div>
+<div class="wrap"><footer>O Mapa do Poder é um protótipo de consulta pública (versão do protótipo v0.31). Os dados vêm de fontes oficiais e da imprensa, listadas em Fontes e limites, e serão conferidos antes da versão pública. Nada aqui expressa opinião sobre partidos ou políticos.</footer></div>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>
@@ -2954,72 +2954,92 @@ function cleanSelo(h,names0){if(!h||!names0||!names0.length)return null;const t=
   f.sec=f.sec.map(cleanSec).filter(Boolean);const ig=f.sec.find(x=>x.includes('Integridade e processos'));const nms=ig?[...new DOMParser().parseFromString(ig,'text/html').querySelectorAll('ul.chks li.chk b')].map(b=>b.textContent):[];if(f.selo)f.selo=cleanSelo(f.selo,nms);if(!f.selo)delete f.selo;return f}}
 
 /* ===== v0.30 · Ministros do governo: quem está no cargo e quem foi anunciado ===== */
-{const RET='28/12/2026',PL='https://www.gov.br/planalto/pt-br/',AP=PL+'acompanhe-o-planalto/',AB='https://agenciabrasil.ebc.com.br/',LEI='https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14600.htm';
+{const RET='31/12/2026',LID='28/12/2026',PL='https://www.gov.br/planalto/pt-br/',AP=PL+'acompanhe-o-planalto/',AB='https://agenciabrasil.ebc.com.br/',LEI='https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14600.htm';
 const LISTA=PL+'conheca-a-presidencia/ministros-e-ministras',CONT=AP+'area-de-imprensa/contatos-dos-assessores-de-imprensa-e-comunicacao-do-governo';
 const MPSEG='https://agenciagov.ebc.com.br/noticias/202612/medida-provisoria-cria-ministerio-da-seguranca-publica-e-redefine-atribuicoes-do-ministerio-da-justica';
+const GOVL='https://agenciagov.ebc.com.br/noticias/202612/com-rafael-fonteles-no-mec-lula-define-todo-o-novo-ministerio',ABL=AB+'politica/noticia/2026-12/lula-anuncia-mais-21-nomes-para-compor-ministerio-veja-lista-completa';
 /* anúncios: [data, nota do Planalto] */
 const AN={a:['26/11/2026',AP+'notas-oficiais/nota-a-imprensa'],b:['30/11/2026',AP+'notas-oficiais/nota-a-imprensa-1'],c:['17/12/2026',AP+'noticias/2026/12/nota-a-imprensa'],
  d:['17/12/2026',AB+'saude/noticia/2026-12/lula-anuncia-que-padilha-permanecera-frente-do-ministerio-da-saude'],e:['20/12/2026',AP+'noticias/2026/12/nota-a-imprensa-2'],
- f:['23/12/2026',AP+'noticias/2026/12/nota-a-imprensa-4'],g:['23/12/2026',AP+'noticias/2026/12/nota-a-imprensa-3'],h:['26/12/2026',AP+'noticias/2026/12/nota-a-imprensa-6']};
+ f:['23/12/2026',AP+'noticias/2026/12/nota-a-imprensa-4'],g:['23/12/2026',AP+'noticias/2026/12/nota-a-imprensa-3'],h:['26/12/2026',AP+'noticias/2026/12/nota-a-imprensa-6'],
+ i:['30/12/2026',GOVL]};
 /* pasta: [nome, quem está, quem foi anunciado, anúncio, situação, o que faz] */
 const SIT={fica:'Continua',troca:'Troca de titular',nova:'Pasta nova',sem:'Sem anúncio'};
 const PASTAS=[
 ['Advocacia-Geral da União','messias','messias','f','fica','Representa a União na Justiça e dá orientação jurídica ao Executivo.'],
-['Agricultura e Pecuária','andre',0,0,'sem','Cuida da política agrícola, da pecuária e da defesa sanitária animal e vegetal.'],
+['Agricultura e Pecuária','andre','domingos','i','troca','Cuida da política agrícola, da pecuária e da defesa sanitária animal e vegetal.'],
 ['Casa Civil','miriam','camilo','f','troca','Ajuda o presidente a coordenar os ministérios e acompanha os programas do governo.'],
 ['Cidades','vladimir','kassab','h','troca','Cuida de habitação, saneamento, transporte e desenvolvimento das cidades.'],
-['Ciência, Tecnologia e Inovação','luciana',0,0,'sem','Cuida das políticas de ciência, tecnologia e inovação, incluído o programa espacial.'],
-['Comunicações','frederico',0,0,'sem','Cuida de telecomunicações, rádio e TV, serviços postais e inclusão digital.'],
+['Ciência, Tecnologia e Inovação','luciana','joaoc','i','troca','Cuida das políticas de ciência, tecnologia e inovação, incluído o programa espacial.'],
+['Comunicações','frederico','jader','i','troca','Cuida de telecomunicações, rádio e TV, serviços postais e inclusão digital.'],
 ['Controladoria-Geral da União','vinicius','vinicius','f','fica','Fiscaliza o uso do dinheiro público, combate a corrupção e cuida da transparência.'],
 ['Cultura','margareth','margareth','e','fica','Cuida da política de cultura, do patrimônio histórico e dos direitos autorais.'],
 ['Defesa','mucio','elias','c','troca','Cuida da política de defesa e coordena as Forças Armadas.'],
-['Desenvolvimento Agrário e Agricultura Familiar','fernanda',0,0,'sem','Cuida da reforma agrária e do apoio à agricultura familiar.'],
+['Desenvolvimento Agrário e Agricultura Familiar','fernanda','fernanda','i','fica','Cuida da reforma agrária e do apoio à agricultura familiar.'],
 ['Desenvolvimento e Assistência Social','wellingtond','gleisi','f','troca','Cuida da assistência social, da renda de cidadania e do combate à fome.'],
-['Desenvolvimento, Indústria, Comércio e Serviços','elias',0,0,'sem','Cuida das políticas para a indústria, o comércio exterior e os serviços.'],
+['Desenvolvimento, Indústria, Comércio e Serviços','elias','aguinaldo','i','troca','Cuida das políticas para a indústria, o comércio exterior e os serviços.'],
 ['Direitos e Proteção à Pessoa Idosa',0,'benedita','f','nova',''],
-['Direitos Humanos e Cidadania','janine',0,0,'sem','Cuida da promoção dos direitos humanos e do combate à violência e à discriminação.'],
-['Educação','barchini',0,0,'sem','Cuida da política de educação, da creche à universidade.'],
-['Empreendedorismo e Microempresa','paulop',0,0,'sem','Apoia microempreendedores, microempresas e empresas de pequeno porte.'],
-['Esporte','cordeiro',0,0,'sem','Cuida das políticas e dos programas de incentivo ao esporte.'],
+['Direitos Humanos e Cidadania','janine','freixo','i','troca','Cuida da promoção dos direitos humanos e do combate à violência e à discriminação.'],
+['Educação','barchini','fonteles','i','troca','Cuida da política de educação, da creche à universidade.'],
+['Empreendedorismo e Microempresa','paulop','luciana','i','troca','Apoia microempreendedores, microempresas e empresas de pequeno porte.'],
+['Esporte','cordeiro','cajado','i','troca','Cuida das políticas e dos programas de incentivo ao esporte.'],
 ['Fazenda','durigan','trabuco','a','troca','Cuida dos impostos, da dívida pública e da política econômica.'],
-['Gabinete de Segurança Institucional','amaro',0,0,'sem','Cuida da segurança do presidente e o assessora em assuntos militares.'],
+['Gabinete de Segurança Institucional','amaro','tomas','i','troca','Cuida da segurança do presidente e o assessora em assuntos militares.'],
 ['Gestão e Inovação em Serviços Públicos','dweck','dweck','e','fica','Cuida dos servidores federais, da gestão pública e dos serviços digitais.'],
 ['Igualdade Racial','rachel','jack','f','troca','Cuida das políticas de igualdade racial e de combate ao racismo.'],
-['Integração e Desenvolvimento Regional','waldez',0,0,'sem','Cuida do desenvolvimento das regiões, da defesa civil e da irrigação.'],
-['Justiça','wellingtonc',0,0,'sem','Cuida de direitos do consumidor, migrações, garantias constitucionais e políticas sobre drogas. Desde dezembro de 2026, a Abin faz parte da pasta.'],
-['Meio Ambiente e Mudança do Clima','capobianco',0,0,'sem','Cuida da política ambiental, das florestas e do enfrentamento da mudança do clima.'],
+['Integração e Desenvolvimento Regional','waldez','pedrol','i','troca','Cuida do desenvolvimento das regiões, da defesa civil e da irrigação.'],
+['Justiça','wellingtonc','marcoa','i','troca','Cuida de direitos do consumidor, migrações, garantias constitucionais e políticas sobre drogas. Desde dezembro de 2026, a Abin faz parte da pasta.'],
+['Meio Ambiente e Mudança do Clima','capobianco','viana','i','troca','Cuida da política ambiental, das florestas e do enfrentamento da mudança do clima.'],
 ['Minas e Energia','silveira','rui','g','troca','Cuida das políticas de energia elétrica, petróleo, gás e mineração.'],
 ['Mulheres','marcia','fatima','h','troca','Cuida das políticas para as mulheres e do enfrentamento da violência contra elas.'],
-['Pesca e Aquicultura','edipo',0,0,'sem','Cuida das políticas para a pesca e a criação de peixes.'],
-['Planejamento e Orçamento','moretti',0,0,'sem','Prepara o orçamento federal e o planejamento do governo.'],
-['Portos e Aeroportos','tome',0,0,'sem','Cuida das políticas para portos, hidrovias e aeroportos.'],
-['Povos Indígenas','eloy',0,0,'sem','Cuida dos direitos dos povos indígenas e de suas terras.'],
-['Previdência Social','wolney',0,0,'sem','Cuida das aposentadorias, das pensões e dos benefícios da Previdência.'],
+['Pesca e Aquicultura','edipo','murilo','i','troca','Cuida das políticas para a pesca e a criação de peixes.'],
+['Planejamento e Orçamento','moretti','moretti','i','fica','Prepara o orçamento federal e o planejamento do governo.'],
+['Portos e Aeroportos','tome','pomini','i','troca','Cuida das políticas para portos, hidrovias e aeroportos.'],
+['Povos Indígenas','eloy','joenia','i','troca','Cuida dos direitos dos povos indígenas e de suas terras.'],
+['Previdência Social','wolney','pimenta','i','troca','Cuida das aposentadorias, das pensões e dos benefícios da Previdência.'],
 ['Projetos Estratégicos para o Desenvolvimento e Soberania',0,'miriam','f','nova',''],
 ['Relações Exteriores','mauro','faleiro','e','troca','Cuida da diplomacia e das relações do Brasil com outros países.'],
-['Relações Institucionais','guimaraes',0,0,'sem','Faz a articulação do governo com o Congresso, os estados e as prefeituras.'],
+['Relações Institucionais','guimaraes','isnaldo','i','troca','Faz a articulação do governo com o Congresso, os estados e as prefeituras.'],
 ['Saúde','padilha','padilha','d','fica','Cuida da política de saúde e coordena o SUS.'],
 ['Secretaria de Comunicação Social','sidonio','reginaldo','f','troca','Cuida da comunicação e da publicidade do governo federal.'],
 ['Secretaria-Geral','boulos','boulos','f','fica','Cuida do diálogo do governo com a sociedade e os movimentos sociais.'],
 ['Segurança Pública','wellingtonc','alckmin','b','nova','Coordena o combate ao crime organizado, as polícias federais e a política penal. Foi criada em dezembro de 2026.'],
 ['Trabalho e Emprego','marinho','marinho','e','fica','Cuida das relações de trabalho, do emprego e do seguro-desemprego.'],
-['Transportes','santoro',0,0,'sem','Cuida das políticas para rodovias e ferrovias.'],
-['Turismo','feliciano',0,0,'sem','Cuida das políticas de incentivo ao turismo.']];
+['Transportes','santoro','renan','i','troca','Cuida das políticas para rodovias e ferrovias.'],
+['Turismo','feliciano','moses','i','troca','Cuida das políticas de incentivo ao turismo.']];
 /* pessoa: nome usual, gênero, ficha que já existe no painel, partido, quem é, fontes */
 const GE={
+aguinaldo:{n:'Aguinaldo Ribeiro',k:'t:150002549636',k2:['d:160527'],p:'PP'},
+cajado:{n:'Cláudio Cajado',k:'t:50002535007',k2:['d:74537'],p:'PP'},
+domingos:{n:'Domingos Neto',k:'t:60002537018',k2:['d:143632'],p:'PSD'},
+fonteles:{n:'Rafael Fonteles',k:'g:PI',k2:['t:180002532987'],p:'PT'},
+freixo:{n:'Marcelo Freixo',k:'t:190002543092',p:'PT'},
+isnaldo:{n:'Isnaldo Bulhões',k:'t:20002546941',k2:['d:204436'],p:'MDB'},
+jader:{n:'Jader Filho',k:'t:140002540456',p:'MDB'},
+moses:{n:'Moses Rodrigues',k:'t:60002534893',k2:['d:178997'],p:'União Brasil'},
+murilo:{n:'Murilo Galdino',k:'t:150002544203',k2:['d:220584'],p:'Republicanos'},
+pedrol:{n:'Pedro Lucas Fernandes',k:'t:100002542878',k2:['d:122974'],p:'União Brasil'},
+pimenta:{n:'Paulo Pimenta',k:'d:74400',p:'PT'},
+renan:{n:'Renan Filho',k:'s:Renan Filho',k2:['x:5207'],p:'MDB'},
+joaoc:{n:'João Campos',c:'João Henrique de Andrade Lima Campos',p:'PSB',r:1,q:[['Nascimento','26/11/1993, no Recife (PE)'],['Trajetória','Deputado federal; prefeito do Recife até abril de 2026; disputou o governo de Pernambuco em 2026 e não foi eleito']],l:[['Câmara dos Deputados','https://www.camara.leg.br/deputados/204429'],['Agência Brasil, 30/12/2026',ABL]]},
+joenia:{n:'Joenia Wapichana',g:1,r:1,q:[['Formação','Direito na UFRR; mestrado na Universidade do Arizona (EUA)'],['Trajetória','Advogada do Conselho Indígena de Roraima; deputada federal por Roraima (2019 a 2023); presidente da Funai (2023 a abril de 2026)']],l:[['Câmara dos Deputados','https://www2.camara.leg.br/a-camara/estruturaadm/secretarias/secretaria-da-mulher/bancada-feminina/joenia-wapichana'],['Ministério dos Povos Indígenas, abril de 2026','https://www.gov.br/povosindigenas/pt-br/assuntos/noticias/2026/04/lucia-alberta-bare-assume-a-presidencia-da-funai-durante-o-atl-com-anuncio-de-avancos-em-etapas-de-demarcacoes']]},
+marcoa:{n:'Marco Aurélio de Carvalho',r:1,q:[['Trajetória','Advogado']],l:[['Agência Brasil, 30/12/2026',ABL]]},
+pomini:{n:'Anderson Pomini',r:1,q:[['Formação','Direito na FMU; mestrado em Direito Político e Econômico no Mackenzie'],['Trajetória','Advogado; secretário de Justiça da cidade de São Paulo (2017 a 2018); presidente do Porto de Santos. Foi indicado pelo Republicanos, segundo a Agência Brasil']],l:[['Autoridade Portuária de Santos','https://www.portodesantos.com.br/autoridade-portuaria-de-santos/governanca-corporativa/diretoria-executiva/'],['Agência Brasil, 30/12/2026',ABL]]},
+tomas:{n:'Tomás Paiva',c:'Tomás Miguel Miné Ribeiro Paiva',r:1,q:[['Nascimento','29/09/1960, em São Paulo (SP)'],['Trajetória','General do Exército; comandante militar do Sudeste (2021 a 2023); comandante do Exército desde fevereiro de 2023']],l:[['Currículo oficial no Exército','https://www.eb.mil.br/documents/d/comandante-do-exercito/curriculum_vitae_gen_ex_tomas_portugues-2-']]},
+viana:{n:'Jorge Viana',r:1,q:[['Naturalidade','Rio Branco (AC)'],['Formação','Engenharia florestal na UnB'],['Trajetória','Prefeito de Rio Branco (1993 a 1996); governador do Acre (1999 a 2006); senador (2011 a 2019); presidente da ApexBrasil (2023 a abril de 2026)']],l:[['Ministério do Meio Ambiente, 30/12/2026','https://www.gov.br/mma/pt-br/noticias/presidente-lula-anuncia-jorge-viana-como-novo-ministro-do-meio-ambiente-e-mudanca-do-clima']]},
 messias:{n:'Jorge Messias',c:'Jorge Rodrigo Araújo Messias',l:[['Página oficial da AGU','https://www.gov.br/agu/pt-br/composicao/advogado-geral-da-uniao-1']]},
 andre:{n:'André de Paula',c:'André Carlos Alves de Paula Filho'},
 miriam:{n:'Miriam Belchior',g:1,q:[['Formação','Mestre em Administração Pública e Governo pela FGV-SP'],['Trajetória','Secretária da Prefeitura de Santo André (1997 a 2002); Casa Civil (2003 a 2010); ministra do Planejamento (2011 a 2014); presidente da Caixa (2015 a 2016); secretária-executiva da Casa Civil (2023 a março de 2026); ministra desde então']],l:[['Perfil oficial na Casa Civil','https://www.gov.br/casacivil/pt-br/composicao/ministra']]},
-camilo:{n:'Camilo Santana',k:'s:Camilo Santana',p:'PT',q:[['Antes','Ministro da Educação e senador pelo Ceará']]},
+camilo:{n:'Camilo Santana',k:'s:Camilo Santana',k2:['x:6336'],p:'PT',q:[['Antes','Ministro da Educação e senador pelo Ceará']]},
 vladimir:{n:'Vladimir Lima',c:'Antonio Vladimir Moura Lima'},
 kassab:{n:'Gilberto Kassab',p:'PSD',q:[['Trajetória','Presidente nacional do PSD; foi prefeito de São Paulo']],l:[['Agência Brasil, 26/12/2026',AB+'politica/noticia/2026-12/lula-anuncia-kassab-em-cidades-e-fatima-bezerra-na-pasta-de-mulheres']]},
-luciana:{n:'Luciana Santos',c:'Luciana Barbosa de Oliveira Santos',g:1},
+luciana:{n:'Luciana Santos',c:'Luciana Barbosa de Oliveira Santos',g:1,p:'PCdoB',r:1,q:[['Formação','Engenharia elétrica na UFPE'],['Trajetória','Prefeita de Olinda; deputada estadual; deputada federal (2011 a 2018); vice-governadora de Pernambuco; ministra da Ciência e Tecnologia desde 02/01/2023']],l:[['Agência Brasil, janeiro de 2023',AB+'politica/noticia/2023-01/luciana-santos-assume-o-ministerio-da-ciencia-e-tecnologia'],['Agência Brasil, 30/12/2026',ABL]]},
 frederico:{n:'Frederico de Siqueira Filho'},
 vinicius:{n:'Vinícius Carvalho',c:'Vinícius Marques de Carvalho',q:[['Naturalidade','São Paulo (SP)'],['Formação','Direito na USP; doutor em Direito Comercial (USP) e em Direito Comparado (Paris 1)'],['Trajetória','Professor da USP; presidente do Cade (2012 a 2016); ministro da CGU desde 03/01/2023']],l:[['Perfil oficial na CGU','https://www.gov.br/cgu/pt-br/composicao/ministro']]},
 margareth:{n:'Margareth Menezes',c:'Margareth Menezes da Purificação Costa',g:1,q:[['Trajetória','Cantora, compositora, atriz e gestora cultural; fundadora da Associação Fábrica Cultural']],l:[['Perfil oficial no Ministério da Cultura','https://www.gov.br/cultura/pt-br/acesso-a-informacao/institucional/biografia-da-ministra-da-cultura']]},
 mucio:{n:'José Mucio',c:'José Mucio Monteiro Filho'},
 elias:{n:'Márcio Elias Rosa',c:'Márcio Fernando Elias Rosa',q:[['Naturalidade','Ibiúna (SP)'],['Formação','Advogado e doutor em Direito do Estado'],['Trajetória','Promotor do Ministério Público de São Paulo; secretário de Justiça do estado; secretário-executivo do Ministério do Desenvolvimento e Indústria (2023 a abril de 2026); ministro da pasta desde então']],l:[['Agência Brasil, 17/12/2026',AB+'politica/noticia/2026-12/governo-anuncia-marcio-fernando-elias-rosa-para-ministro-da-defesa']]},
-fernanda:{n:'Fernanda Machiaveli',c:'Fernanda Machiaveli Morão de Oliveira',g:1},
+fernanda:{n:'Fernanda Machiaveli',c:'Fernanda Machiaveli Morão de Oliveira',g:1,r:1,q:[['Naturalidade','São Paulo (SP)'],['Formação','Ciências Sociais e mestrado em Ciência Política na USP'],['Trajetória','Servidora federal da carreira de gestão pública desde 2012; secretária-executiva do Ministério do Desenvolvimento Agrário (desde 2023) e ministra da pasta desde 2026']],l:[['Ministério do Desenvolvimento Agrário','https://www.gov.br/mda/pt-br/noticias/2026/03/fernanda-machiaveli-sera-a-primeira-mulher-a-frente-do-ministerio-do-desenvolvimento-agrario-e-agricultura-familiar']]},
 wellingtond:{n:'Wellington Dias',c:'José Wellington Barroso de Araujo Dias'},
 gleisi:{n:'Gleisi Hoffmann',g:1,k:'d:107283',p:'PT',q:[['Antes','Ministra das Relações Institucionais e deputada federal pelo Paraná']]},
 benedita:{n:'Benedita da Silva',g:1,k:'d:73701',p:'PT'},
@@ -3041,7 +3061,7 @@ rui:{n:'Rui Costa',k:'t:50002536321',p:'PT',q:[['Antes','Ministro da Casa Civil 
 marcia:{n:'Márcia Lopes',c:'Márcia Helena Carvalho Lopes',g:1},
 fatima:{n:'Fátima Bezerra',g:1,p:'PT',q:[['Naturalidade','Nova Palmeira (PB)'],['Formação','Pedagogia na UFRN'],['Trajetória','Professora; deputada estadual e federal; senadora; governadora do Rio Grande do Norte, em fim de mandato']],l:[['Agência Gov, dezembro de 2026','https://agenciagov.ebc.com.br/noticias/202612/presidente-lula-anuncia-fatima-bezerra-como-nova-ministra-das-mulheres']]},
 edipo:{n:'Rivetla Edipo Cruz',c:'Rivetla Edipo Araujo Cruz'},
-moretti:{n:'Bruno Moretti'},
+moretti:{n:'Bruno Moretti',r:1,q:[['Formação','Economia na UFF; mestrado em Economia na UFRJ; doutorado em Sociologia na UnB'],['Trajetória','Servidor da carreira de planejamento e orçamento desde 2004; ministro do Planejamento']],l:[['Perfil oficial no Ministério do Planejamento','https://www.gov.br/planejamento/pt-br/composicao/gabinete-do-ministro/simone-nassar-tebet']]},
 tome:{n:'Tomé Franca',c:'Tomé Monteiro da Franca'},
 eloy:{n:'Luiz Henrique Eloy Amado'},
 wolney:{n:'Wolney Queiroz',c:'Wolney Queiroz Maciel'},
@@ -3068,10 +3088,10 @@ const lnk=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
 function gov30(id){const g=GE[id],h=PASTAS.filter(p=>p[1]===id),j=PASTAS.find(p=>p[2]===id),faz=(j&&j[5]?j:h[0]&&!j?h[0]:null);
  return secao('No governo',dl([
   ['Em '+RET,h.length?h.map(p=>esc(p[0])+(p[0]==='Segurança Pública'?' (como interino)':'')).join('<br>'):'Fora do ministério'],
-  ['Novo mandato',j?`<b>${esc(j[0])}</b>${j[4]==='fica'?' (continua na pasta)':j[4]==='nova'?' (pasta nova)':''}`:h.length>1?'Segurança Pública passa para '+bt('alckmin')+'. Justiça: sem nome anunciado':(()=>{const s=h[0];return s&&s[2]?`${esc(s[0])} passa para ${bt(s[2])}`:'Sem nome anunciado para a pasta'})()],
+  ['Novo mandato',j?`<b>${esc(j[0])}</b>${j[4]==='fica'?' (continua na pasta)':j[4]==='nova'?' (pasta nova)':''}`:h.map(q=>`${esc(q[0])} passa para ${bt(q[2])}`).join('<br>')],
   j&&['Anúncio',`${AN[j[3]][0]} · ${lnk('Ver fonte',AN[j[3]][1])}`],
   faz&&['O que a pasta faz',esc(faz[5])]])+
-  `<p class="note">Fontes: Planalto (lista de ministros e notas à imprensa), lidas em ${RET}${faz?', e '+(faz[0]==='Segurança Pública'||faz[0]==='Justiça'?lnk('Medida Provisória 1.405/2026',MPSEG):faz[0]==='Advocacia-Geral da União'?'Constituição, art. 131':lnk('Lei 14.600/2023',LEI)):''}.</p>`,'ok')}
+  `<p class="note">Fontes: Planalto (lista de ministros e notas à imprensa) e Agência Gov, lidos em ${RET}${faz?', e '+(faz[0]==='Segurança Pública'||faz[0]==='Justiça'?lnk('Medida Provisória 1.405/2026',MPSEG):faz[0]==='Advocacia-Geral da União'?'Constituição, art. 131':lnk('Lei 14.600/2023',LEI)):''}.</p>`,'ok')}
 {const bM=buildFicha;buildFicha=function(tipo,key){
  if(tipo!=='e'){const f=bM(tipo,key),id=ALIAS[tipo+':'+key];if(f&&id&&!f.sec.some(s=>s.includes('No governo</h3>')))f.sec=[gov30(id),...f.sec];return f}
  const g=GE[key];if(!g)return null;if(g.k){const[t,...k]=g.k.split(':');return buildFicha(t,k.join(':'))}
@@ -3079,7 +3099,7 @@ function gov30(id){const g=GE[id],h=PASTAS.filter(p=>p[1]===id),j=PASTAS.find(p=
  const eb=j&&h.length&&j[4]==='fica'?`${M} · ${j[0]} · continua`:h.length?`${M} · ${h[0][0]}`:`Anunciad${g.g?'a':'o'} para ${j[0]}`;
  const q=[g.c&&g.c!==g.n&&['Nome completo',esc(g.c)],['Gênero',g.g?'Mulher':'Homem'],...(g.q||[]).map(([a,b])=>[a,esc(b)])];
  return {nome:g.n,eyebrow:eb,partido:g.p,uf:'',seguir:'e:'+key,sec:[gov30(key),
-  secao('Quem é',dl(q)+`<p class="note">Fonte: ${(g.l&&g.q?g.l:[['Planalto, lista de ministros',LISTA]]).map(l=>lnk(l[0],l[1])).join(', ')}, lida em ${RET}.${g.q&&!g.p&&j?' As fontes lidas não informam filiação a partido.':''}</p>`,g.q?'ok':'par'),
+  secao('Quem é',dl(q)+`<p class="note">Fonte: ${(g.l&&g.q?g.l:[['Planalto, lista de ministros',LISTA]]).map(l=>lnk(l[0],l[1])).join(', ')}, consulta em ${g.r?RET:LID}.${g.q&&!g.p&&j?' As fontes oficiais lidas não informam filiação a partido.':''}</p>`,g.q?'ok':'par'),
   secao('Como entra e como sai','<p class="lead sm">O presidente escolhe e pode trocar um ministro a qualquer momento, sem votação no Congresso. Não há mandato fixo nem suplente. Precisa ser brasileiro, ter mais de 21 anos e estar no exercício dos direitos políticos.</p><p class="note">Fonte: Constituição, arts. 84 e 87.</p>','ok')],
   links:[...(g.l||[]),...(j?[['Anúncio oficial, '+AN[j[3]][0],AN[j[3]][1]]]:[]),['Planalto, ministros e ministras',LISTA]].filter((l,i,a)=>a.findIndex(x=>x[1]===l[1])===i)}}}
 
@@ -3092,30 +3112,30 @@ function gov30(id){const g=GE[id],h=PASTAS.filter(p=>p[1]===id),j=PASTAS.find(p=
 const s=document.createElement('section');s.className='view';s.id='v-ministros';$('#v-executivo').insertAdjacentElement('afterend',s);
 TABS.splice(TABS.findIndex(t=>t[0]==='executivo')+1,0,['ministros','Ministros']);
 {const g=NAVG.find(x=>x[0]==='poderes');g[2].splice(g[2].indexOf('executivo')+1,0,'ministros');SUBL.ministros='Ministros';sync8()}
-const GR=[['fica','Continuam na mesma pasta'],['troca','Pastas que trocam de titular'],['nova','Pastas novas'],['sem','Pastas sem nome anunciado']];
+const GR=[['fica','Continuam na mesma pasta'],['nova','Pastas novas'],['troca','Pastas que trocam de titular']];
 const seat=p=>{const id=p[2]||p[1],t=p[2]?`${p[0]}: ${GE[id].n}`:`${p[0]}: sem nome anunciado. Em ${RET}, ${GE[id].n}`;
  return `<span class="seat${p[2]?'':' vac'}" role="button" tabindex="0" data-f="${esc(fk(id))}" data-t="${esc(t)}" aria-label="${esc(t)}">${p[2]?ini(GE[id].n):'?'}</span>`};
 const PART=[...jan.reduce((m,p)=>{const k=GE[p[2]].p||'';return m.set(k,(m.get(k)||0)+1)},new Map())].sort((a,b)=>(a[0]==='')-(b[0]==='')||b[1]-a[1]||a[0].localeCompare(b[0],'pt'));
-const VAGAS=[['camilo','Senado, Ceará','até 2031','Augusta Brito',''],['rui','Senado, Bahia','de 2027 a 2035','','50002536316'],['reginaldo','Câmara, Minas Gerais','de 2027 a 2031','','130002535314'],['jack','Câmara, Espírito Santo','de 2027 a 2031','','80002549476']];
+const VAGAS=[['camilo', 'Senado, Ceará', 'até 2031', 'Augusta Brito', ''], ['renan', 'Senado, Alagoas', 'até 2031', 'Fernando Farias', ''], ['rui', 'Senado, Bahia', 'de 2027 a 2035', '', '50002536316'], ['isnaldo', 'Câmara, Alagoas', 'de 2027 a 2031', '', '20002546946'], ['cajado', 'Câmara, Bahia', 'de 2027 a 2031', '', '50002534998'], ['domingos', 'Câmara, Ceará', 'de 2027 a 2031', '', '60002537654'], ['moses', 'Câmara, Ceará', 'de 2027 a 2031', '', '60002534879'], ['jack', 'Câmara, Espírito Santo', 'de 2027 a 2031', '', '80002549476'], ['pedrol', 'Câmara, Maranhão', 'de 2027 a 2031', '', '100002542882'], ['reginaldo', 'Câmara, Minas Gerais', 'de 2027 a 2031', '', '130002535314'], ['jader', 'Câmara, Pará', 'de 2027 a 2031', '', '140002540458'], ['aguinaldo', 'Câmara, Paraíba', 'de 2027 a 2031', '', '150002549639'], ['murilo', 'Câmara, Paraíba', 'de 2027 a 2031', '', '150002544209'], ['freixo', 'Câmara, Rio de Janeiro', 'de 2027 a 2031', '', '190002543093'], ['fonteles', 'Governo do Piauí', 'de 2027 a 2031', '', '180002532986']],CONG=VAGAS.filter(x=>!/^Governo/.test(x[1])).length;
 R.ministros=function(){const v=$('#v-ministros');
  v.innerHTML=`<div class="stack">
- <div><h2>Ministros do governo: ${jan.length} nomes anunciados para ${PASTAS.length} pastas</h2>
- <p class="lead" style="margin-top:8px">O novo mandato começa em 5 de janeiro de 2027. Até lá, decidem os ministros que já estão no cargo. Este é o retrato de ${RET}: faltam ${de('sem').length} pastas, e o governo prometeu novos nomes para 30/12.</p>
+ <div><h2>Ministros do governo: os ${jan.length} nomes do novo mandato</h2>
+ <p class="lead" style="margin-top:8px">O presidente completou a lista em 30/12/2026, com um nome para cada uma das ${PASTAS.length} pastas. A posse será em 5 de janeiro de 2027. Até lá, decidem os ministros que já estão no cargo. Este é o retrato de ${RET}.</p>
  <details class="n30"><summary>Entenda em 30 segundos</summary><p>Os ministros ajudam o presidente a governar, cada um em uma área, como saúde ou educação. O presidente escolhe e pode trocar qualquer um deles a qualquer momento, sem votação no Congresso. Não confunda com os ministros do Supremo Tribunal Federal: eles são juízes, precisam da aprovação do Senado e ficam no cargo até os 75 anos.</p><p><button class="btn" data-goto="judiciario">Ver os ministros do STF</button></p></details></div>
- <div class="card" id="mn-map"><h3>O ministério, pasta por pasta</h3><p class="lead sm" style="margin:8px 0 24px">Cada círculo é uma pasta, com as iniciais de quem foi anunciado. O tracejado indica que falta o nome. Clique para abrir a ficha.</p>
- <div class="grid g2">${GR.map(([k,t])=>`<div><h4 style="margin-bottom:8px">${t} · ${de(k).length}</h4><div class="seats" role="group" aria-label="${t}">${de(k).map(seat).join('')}</div></div>`).join('')}</div></div>
+ <div class="card" id="mn-map"><h3>O ministério, pasta por pasta</h3><p class="lead sm" style="margin:8px 0 24px">Cada círculo é uma pasta, com as iniciais de quem foi anunciado. Clique para abrir a ficha.</p>
+ <div class="grid g2">${GR.map(([k,t])=>`<div${de(k).length>12?' style="grid-column:1/-1"':''}><h4 style="margin-bottom:8px">${t} · ${de(k).length}</h4><div class="seats" role="group" aria-label="${t}">${de(k).map(seat).join('')}</div></div>`).join('')}</div></div>
  <div class="grid g3"><div class="card kpi"><b>${de('fica').length}</b><span>dos ${jan.length} anunciados continuam na pasta em que já estão</span></div>
  <div class="card kpi"><b>${mulh}</b><span>mulheres entre os ${jan.length} anunciados. Em ${RET}, são ${mulhH} entre os ${hojeIds.length} ministros no cargo</span></div>
- <div class="card kpi"><b>${VAGAS.length}</b><span>cadeiras do próximo Congresso passam para suplentes se os anunciados assumirem</span></div></div>
- <div><h3>Partido dos anunciados</h3><div class="sumbar" role="img" aria-label="${PART.map(([k,n])=>(k||'Partido não informado na fonte')+': '+n).join('; ')}">${PART.map(([k,n])=>`<i style="width:${n/jan.length*100}%;background:${k?pcol(k):'var(--line-strong)'}"></i>`).join('')}</div>
- <div class="leg8">${PART.map(([k,n])=>`<span><i class="dot" style="background:${k?pcol(k):'var(--line-strong)'}"></i>${k?esc(k):'Partido não informado na fonte'}: ${n}</span>`).join('')}</div></div>
+ <div class="card kpi"><b>${CONG}</b><span>cadeiras do próximo Congresso passam para suplentes se os anunciados assumirem</span></div></div>
+ <div><h3>Partido dos anunciados</h3><div class="sumbar" role="img" aria-label="${PART.map(([k,n])=>(k||'Partido não informado em fonte oficial')+': '+n).join('; ')}">${PART.map(([k,n])=>`<i style="width:${n/jan.length*100}%;background:${k?pcol(k):'var(--line-strong)'}"></i>`).join('')}</div>
+ <div class="leg8">${PART.map(([k,n])=>`<span><i class="dot" style="background:${k?pcol(k):'var(--line-strong)'}"></i>${k?esc(k):'Partido não informado em fonte oficial'}: ${n}</span>`).join('')}</div></div>
  <div><h3>Todas as pastas</h3><p class="lead" style="margin:8px 0 12px">Quem está no cargo e quem foi anunciado. Clique em um nome para abrir a ficha.</p>
  <div class="toolbar"><label>Buscar<input type="search" id="mn-q" placeholder="Pasta ou nome"></label><label>Situação<select id="mn-s"><option value="">Todas</option>${GR.map(([k])=>`<option value="${k}">${SIT[k]}</option>`).join('')}</select></label><span class="pill status" id="mn-n" role="status"></span></div>
  <div class="tablewrap" id="mn-tab"><table><thead><tr><th>Pasta</th><th>Em ${RET}</th><th>Novo mandato</th><th>Situação</th></tr></thead><tbody id="mn-t"></tbody></table></div></div>
- <div><h3>Quem assume a cadeira no Congresso</h3><p class="lead" style="margin:8px 0 12px">Deputado ou senador que vira ministro não perde o mandato. Ele se afasta, e o suplente ocupa a cadeira enquanto isso durar.</p>
- <div class="tablewrap"><table><thead><tr><th>Anunciado</th><th>Cadeira</th><th>Mandato</th><th>Primeiro suplente</th></tr></thead><tbody>${VAGAS.map(x=>`<tr><td>${bt(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[4]?tlink(x[4]):esc(x[3])}</td></tr>`).join('')}</tbody></table></div>
- <p class="note" style="margin-top:12px">Gleisi Hoffmann e Benedita da Silva são deputadas só até 31/01/2027. Fontes: Constituição, art. 56; TSE e Senado, lidos em 15/11/2026.</p></div>
- <p class="note">Fontes: Planalto, ${lnk('lista de ministros',LISTA)} (05/05/2026), ${lnk('contatos dos ministérios',CONT)} (05/11/2026) e notas de 26/11 a 26/12/2026; ${lnk('Agência Brasil',AB+'politica/noticia/2026-12/lula-anuncia-kassab-em-cidades-e-fatima-bezerra-na-pasta-de-mulheres')}. O número final de pastas não foi fechado: ${PASTAS.length} é a soma das atuais com as duas novas já anunciadas.</p></div>`;
+ <div><h3>Quem assume os cargos eletivos</h3><p class="lead" style="margin:8px 0 12px">Deputado ou senador que vira ministro não perde o mandato. Ele se afasta, e o suplente ocupa a cadeira enquanto isso durar. Governador é diferente: se assumir o ministério, perde o mandato, e o vice governa até o fim.</p>
+ <div class="tablewrap"><table><thead><tr><th>Anunciado</th><th>Cargo eletivo</th><th>Mandato</th><th>Quem assume</th></tr></thead><tbody>${VAGAS.map(x=>`<tr><td>${bt(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[4]?tlink(x[4]):esc(x[3])}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin-top:12px">No Congresso, a tabela mostra o primeiro suplente da fila. Gleisi Hoffmann, Benedita da Silva e Paulo Pimenta têm mandato na Câmara só até 31/01/2027. Fontes: Constituição, arts. 28 e 56; TSE e Senado, lidos em 15/11/2026.</p></div>
+ <p class="note">Fontes: Planalto, ${lnk('lista de ministros',LISTA)} (05/05/2026), ${lnk('contatos dos ministérios',CONT)} (05/11/2026) e notas de 26/11 a 26/12/2026; ${lnk('Agência Gov',GOVL)} e ${lnk('Agência Brasil',ABL)}, lista completa de 30/12/2026.</p></div>`;
  const draw=()=>{const q=n9($('#mn-q').value.trim()),k=$('#mn-s').value,r=PASTAS.filter(p=>(!k||p[4]===k)&&(!q||n9([p[0],...[p[1],p[2]].filter(Boolean).map(i=>GE[i].n+' '+(GE[i].c||''))].join(' ')).includes(q)));
   $('#mn-n').textContent=r.length+' de '+PASTAS.length+' pastas';
   $('#mn-t').innerHTML=r.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${p[1]?bt(p[1])+(p[0]==='Segurança Pública'?' <small class="muted">(interino)</small>':''):'<span class="muted">Não existe</span>'}</td><td>${p[2]?bt(p[2])+(GE[p[2]].p?` <small class="muted">(${esc(GE[p[2]].p)})</small>`:''):'<span class="muted">A anunciar</span>'}</td><td>${SIT[p[4]]}</td></tr>`).join('')||'<tr><td colspan="4">Nenhuma pasta corresponde a esta busca.</td></tr>'};
@@ -3126,7 +3146,7 @@ R.ministros=function(){const v=$('#v-ministros');
 {const o=R.executivo;R.executivo=function(){o();const b=$('#v-executivo [data-f="p:Lula"]');if(b&&!$('#ex-min')){b.insertAdjacentHTML('afterend','<button class="btn" id="ex-min" data-goto="ministros" style="margin:0 0 16px 8px">Ver os ministros</button>')}}}
 {const o=R.panorama;R.panorama=function(){o();const r=$('#ciclo .row');if(r&&CICLO.fase==='transicao'&&!r.querySelector('[href="#ministros"]')){const m=r.querySelector('a.lnk'),a=document.createElement('a');a.className='lnk';a.href='#ministros';a.textContent='Ministros anunciados';a.style.cssText=m?m.style.cssText:'';r.insertBefore(a,m)}}}
 {const o=R.fontes;R.fontes=function(){o();const st=$('#v-fontes .stack');if(!st||$('#f-min'))return;const c=document.createElement('div');c.className='card';c.id='f-min';
- c.innerHTML=`<h3>Ministros do governo</h3><ul class="clean" style="margin-top:8px"><li><b>Quem está no cargo.</b> ${lnk('Lista do Planalto',LISTA)} (05/05/2026), conferida nome a nome com os ${lnk('contatos dos ministérios',CONT)} (05/11/2026).</li><li><b>Quem foi anunciado.</b> Notas do Planalto e notícias da Agência Brasil, de 26/11 a 26/12/2026.</li><li><b>O que cada pasta faz.</b> ${lnk('Lei 14.600/2023',LEI)} e ${lnk('Medida Provisória 1.405/2026',MPSEG)}, em linguagem simples.</li><li><b>O que falta.</b> ${de('sem').length} pastas sem nome anunciado; as funções de duas pastas novas (Pessoa Idosa e Projetos Estratégicos); o partido de ${jan.filter(p=>!GE[p[2]].p).length} anunciados, que as fontes lidas não informam; o currículo dos ministros atuais que não foram anunciados; e a checagem de sanções e contas de quem não disputou a eleição de 2026, porque ela exige o CPF e nunca é feita só pelo nome.</li></ul>`;st.appendChild(c)}}
+ c.innerHTML=`<h3>Ministros do governo</h3><ul class="clean" style="margin-top:8px"><li><b>Quem está no cargo.</b> ${lnk('Lista do Planalto',LISTA)} (05/05/2026), conferida nome a nome com os ${lnk('contatos dos ministérios',CONT)} (05/11/2026).</li><li><b>Quem foi anunciado.</b> Notas do Planalto de 26/11 a 26/12/2026 e a lista completa de 30/12/2026, publicada pela ${lnk('Agência Gov',GOVL)} e pela ${lnk('Agência Brasil',ABL)}.</li><li><b>O que cada pasta faz.</b> ${lnk('Lei 14.600/2023',LEI)} e ${lnk('Medida Provisória 1.405/2026',MPSEG)}, em linguagem simples.</li><li><b>O que falta.</b> As funções de duas pastas novas (Pessoa Idosa e Projetos Estratégicos); o partido de ${jan.filter(p=>!GE[p[2]].p).length} anunciados, que as fontes oficiais lidas não informam; o currículo dos ministros que deixam o cargo; e a checagem de sanções e contas de quem não disputou a eleição de 2026, porque ela exige o CPF e nunca é feita só pelo nome.</li></ul>`;st.appendChild(c)}}
 }
 
 if(!location.hash)history.replaceState(null,'','#panorama');
